@@ -23,7 +23,7 @@ The *GoodData Java SDK* uses:
 * the *Jackson JSON Processor* (version 1.9)
 
 ### Code Examples
-See [[code examples|Examples]]
+See [[code examples|Code Examples]].
 
 ## License
 The *GoodData Java SDK* is free and open-source software under [BSD License](https://github.com/martiner/gooddata-java/blob/master/LICENSE.txt)
