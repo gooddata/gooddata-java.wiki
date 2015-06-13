@@ -1,1 +1,32 @@
-Welcome to the gooddata-java wiki!
+# GoodData Java SDK Wiki [![Build Status](https://travis-ci.org/martiner/gooddata-java.png?branch=master)](https://travis-ci.org/martiner/gooddata-java)
+
+The *GoodData Java SDK* encapsulates the [REST API](https://developer.gooddata.com/api#) provided by the [GoodData](http://www.gooddata.com) platform.
+
+## Usage
+The *GoodData Java SDK* is available in Maven Central Repository, to use it from Maven add to `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>cz.geek</groupId>
+    <artifactId>gooddata-java</artifactId>
+    <version>0.16.0</version>
+</dependency>
+```
+
+See [releases page](https://github.com/martiner/gooddata-java/releases) for information about versions and notable changes.
+
+### Dependencies
+The *GoodData Java SDK* uses:
+* the [GoodData HTTP client](https://github.com/gooddata/gooddata-http-client) (version 0.8.2 or later)
+* the *Apache HTTP Client* (version 4.3 or later, for white-labeled domains at least version 4.3.2 is required)
+* the *Spring Framework* (version 3.x)
+* the *Jackson JSON Processor* (version 1.9)
+
+### Code Examples
+See [[code examples|Examples]]
+
+## License
+The *GoodData Java SDK* is free and open-source software under [BSD License](https://github.com/martiner/gooddata-java/blob/master/LICENSE.txt)
+
+##Contribute
+Missing functionality? Found a BUG? Please create an [issue](https://github.com/martiner/gooddata-java/issues) or simply [contribute your code](https://github.com/martiner/gooddata-java/blob/master/CONTRIBUTING.md).
