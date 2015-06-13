@@ -3,7 +3,7 @@
 The *GoodData Java SDK* encapsulates the [REST API](https://developer.gooddata.com/api#) provided by the [GoodData](http://www.gooddata.com) platform.
 
 ## Usage
-The *GoodData Java SDK* is available in Maven Central Repository, to use it from Maven add to `pom.xml`:
+The *GoodData Java SDK* is available in Maven Central Repository, to use it from Maven add dependency to your `pom.xml`:
 
 ```xml
 <dependency>
@@ -17,10 +17,11 @@ See [releases page](https://github.com/martiner/gooddata-java/releases) for info
 
 ### Dependencies
 The *GoodData Java SDK* uses:
-* the [GoodData HTTP client](https://github.com/gooddata/gooddata-http-client) (version 0.8.2 or later)
-* the *Apache HTTP Client* (version 4.3 or later, for white-labeled domains at least version 4.3.2 is required)
-* the *Spring Framework* (version 3.x)
-* the *Jackson JSON Processor* (version 1.9)
+* the [GoodData HTTP client](https://github.com/gooddata/gooddata-http-client) version 0.8.2 or later
+* the *Apache HTTP Client* version 4.3.x or later, for white-labeled domains at least version 4.3.2 is required
+* the *Spring Framework* version 3.x
+* the *Jackson JSON Processor* version 1.9.x
+* the *Java* version 7 or later
 
 ### Code Examples
 See [[code examples|Code Examples]].
