@@ -21,7 +21,7 @@ The *GoodData Java SDK* uses:
 * the *Apache HTTP Client* version 4.3.x or later, for white-labeled domains at least version 4.3.2 is required
 * the *Spring Framework* version 3.x
 * the *Jackson JSON Processor* version 1.9.x
-* the *Java* version 7 or later
+* the *Java Development Kit (JDK)* version 7 or later
 
 ### Code Examples
 See [[code examples|Code Examples]].
