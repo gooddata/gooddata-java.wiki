@@ -27,7 +27,7 @@ See [releases page](https://github.com/martiner/gooddata-java/releases) for info
 See [[code examples|Code Examples]].
 
 ## License
-The *GoodData Java SDK* is free and open-source software under [BSD License](https://github.com/martiner/gooddata-java/blob/master/LICENSE.txt)
+The *GoodData Java SDK* is free and open-source software under [BSD License](https://github.com/martiner/gooddata-java/blob/master/LICENSE.txt).
 
 ##Contribute
 Missing functionality? Found a BUG? Please create an [issue](https://github.com/martiner/gooddata-java/issues) or simply [contribute your code](https://github.com/martiner/gooddata-java/blob/master/CONTRIBUTING.md).
