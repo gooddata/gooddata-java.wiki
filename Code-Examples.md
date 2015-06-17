@@ -56,11 +56,15 @@ List project templates
 Collection<ProjectTemplate> templates = projectService.getProjectTemplates(project);
 ```
 
+Lists aggregated feature flags for given project and current user (aggregates global, project group, project and user feature flags)
+```java
+List<FeatureFlag> flags = projectService.listAggregatedFeatureFlags(project);
+```
+
 List project's feature flags
 ```java
 List<ProjectFeatureFlag> projectFeatureFlags = projectService.listFeatureFlags(project);
 ```
-
 Get feature flag by unique name (aka "key")
 ```java
 ProjectFeatureFlag featureFlag = projectService.getFeatureFlag(project, featureFlagName);
