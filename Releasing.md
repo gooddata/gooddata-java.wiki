@@ -1,8 +1,7 @@
 1. release using Maven release plugin `mvn release:prepare release:perform`
 1. push changes to git
-  1. `git push origin --tags`
   1. change version in `README.md`
-  1. `git push origin HEAD`
+  1. `git push origin --tags HEAD`
 
 1. promote packages in [Nexus](https://oss.sonatype.org/#stagingRepositories)
   1. close repository
