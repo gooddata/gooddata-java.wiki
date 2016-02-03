@@ -1,3 +1,4 @@
+1. decide right version (use semantic versioning scheme)
 1. release using Maven release plugin `mvn release:prepare release:perform`
 1. push changes to git
   1. change version in `README.md`
