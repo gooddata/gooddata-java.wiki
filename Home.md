@@ -7,3 +7,5 @@ See [README](../../blob/master/README.md) for basic info (Maven usage, dependenc
 ## Subpages
 * [Code Examples](Code Examples)
 * [Extensibility How-To](Extending-GoodData-Java-SDK)
+* [Releasing How-To](Releasing)
+* [Upgrading Major Version How-To](Upgrading-GoodData-Java-SDK)
