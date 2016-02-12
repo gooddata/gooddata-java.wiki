@@ -14,4 +14,6 @@ This can be known limitation, see https://github.com/martiner/gooddata-java/wiki
 If you met this, please change your code to do some other request first in order to get authenticated properly.
 
 #### Upload waits for 3s when already authenticated
-Since the _GoodData WebDAV_ never sends `100 - continue` response, every authenticated request suffers the 3s delay between sending header and body.
+Since the _GoodData WebDAV_ never sends `100 - continue` response, every authenticated request suffers the 3s delay between sending header and body. 
+
+There is a possibility to [configure shorter delay](https://github.com/martiner/gooddata-java/tree/jmi-webdavtimeout), which on the other hand can cause a bit more cryptic exception reporting `stream closed`.
