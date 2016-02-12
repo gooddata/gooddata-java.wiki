@@ -1,6 +1,6 @@
 ### DataStoreService upload limitations
 * gooddata-java issue: [DataStoreService call fails with 500](https://github.com/martiner/gooddata-java/issues/248)
-* GoodData internals issue: ONE-851
+* GoodData internal issue: ONE-851
 
 _The GoodData WebDAV Server_ unfortunately doesn't follow the [specification](http://www.webdav.org/specs/rfc2616.html) - section 8.2.3. After receiving the header part of the `PUT` request it should send either `100 - continue` or final response (i.e. `401` in case of yet unauthenticated request). Instead of that it doesn't send anything, but waits to receive the request body. The body is sent by GoodData Java SDK with 3s delay implemented in [Http client](https://hc.apache.org). This has following results:
 
