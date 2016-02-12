@@ -9,3 +9,4 @@ See [README](../../blob/master/README.md) for basic info (Maven usage, dependenc
 * [Extensibility How-To](Extending-GoodData-Java-SDK)
 * [Releasing How-To](Releasing)
 * [Upgrading Major Version How-To](Upgrading-GoodData-Java-SDK)
+* [Known Limitations](Known-limitations)
