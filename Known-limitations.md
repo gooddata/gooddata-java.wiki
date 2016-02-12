@@ -7,7 +7,7 @@ GoodData WebDAV server unfortunately doesn't follow the [specification](http://w
 #### Upload fails when called first after GoodData creation
 In case the `PUT` on WebDAV is the first request, the client is not yet authenticated. The `PUT` with delay causes internal error on WebDAV (status `500`). Unfortunately the `InputStream` passed to `upload` method is read. 
 
-If you met this, please change your code to do some another request first in order to get authenticated properly.
+If you met this, please change your code to do some other request first in order to get authenticated properly.
 
 #### Upload waits for 3s when already authenticated
 Since the GoodData WebDAV never sends `100 - continue` response, every authenticated request suffers the 3s delay between sending header and body.
