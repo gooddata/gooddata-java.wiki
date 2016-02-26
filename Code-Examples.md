@@ -216,6 +216,17 @@ processService.getExecutionLog(executionDetail, new FileOutputStream("file/where
 processService.createSchedule(project, new Schedule(process, "myGraph.grf", "0 0 * * *"));
 ```
 
+### Import/Export API
+Import/export project metadata. Example:
+```java
+ImportExportService importExportService = gd.getImportExportService();
+
+PartialMdExport exportConfig = new PartialMdExport("/gdc/md/projectId/obj/123");
+PartialMdExportToken exportToken = importExportService.partialExport(projectFrom, exportConfig).get();
+
+importExportService.partialImport(projectTo, exportToken).get();
+```
+
 ### Logout
 
 Logout from GoodData Platform
