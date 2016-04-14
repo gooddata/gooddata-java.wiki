@@ -16,28 +16,28 @@ Manage GoodData projects with its users, user roles, templates, validation and f
 ProjectService projectService = gd.getProjectService();
 ```
 
-Get all projects current user has access to
+Get all projects current user has access to.
 ```java
 Collection<Project> projects = projectService.getProjects();
 ```
 
-Create new project
+Create new project.
 ```java
 Project project = projectService.createProject(new Project("my project", "MyToken")).get();
 ```
 
-Remove project
+Remove project.
 ```java
 projectService.removeProject(project);
 ```
 
-Validate project
+Validate project.
 ```java
 Set<ProjectValidationType> types = projectService.getAvailableProjectValidationTypes(project);
 ProjectValidationResults results = projectService.validateProject(project, types).get();
 ```
 
-List project users
+List project users.
 ```java
 List<User> users = new ArrayList<>();
 List<User> page;
@@ -46,46 +46,14 @@ while (!(page = projectService.listUsers(project, new PageRequest(users.size(), 
 }
 ```
 
-List project user roles
+List project user roles.
 ```java
 Set<Role> roles = projectService.getRoles(project);
 ```
 
-List project templates
+List project templates.
 ```java
 Collection<ProjectTemplate> templates = projectService.getProjectTemplates(project);
-```
-
-Lists aggregated feature flags for given project and current user (aggregates global, project group, project and user feature flags)
-```java
-List<FeatureFlag> flags = projectService.listAggregatedFeatureFlags(project);
-```
-
-List project's feature flags
-```java
-List<ProjectFeatureFlag> projectFeatureFlags = projectService.listFeatureFlags(project);
-```
-Get feature flag by unique name (aka "key")
-```java
-ProjectFeatureFlag featureFlag = projectService.getFeatureFlag(project, featureFlagName);
-```
-
-Create new feature flag for given project
-```java
-ProjectFeatureFlag featureFlag = projectService.createFeatureFlag(project,
-                new ProjectFeatureFlag(featureFlagName));
-```
-
-Update existing project feature flag
-```java
-ProjectFeatureFlag updatedFeatureFlag = projectService.updateFeatureFlag(
-                new ProjectFeatureFlag(featureFlagName, false, new ProjectFeatureFlag.Links(featureFlagUri)));
-```
-
-Delete existing project feature flag
-```java
-projectService.deleteFeatureFlag(new ProjectFeatureFlag(featureFlagName, true,
-                new ProjectFeatureFlag.Links(featureFlagUri)));
 ```
 
 ### Project Model API
@@ -123,7 +91,7 @@ definition = md.createObj(project, definition);
 Report report = md.createObj(project, new Report(definition.getTitle(), definition));
 ```
 
-Create and retrieve scheduled mails on reports and dashboards
+Create and retrieve scheduled mails on reports and dashboards.
 ```java
 ScheduledMail scheduledMail = md.createObj(
     project,
@@ -146,18 +114,30 @@ for (Entry e : result) {
 }
 ```
 
+### Import/Export API
+
+Import/export project metadata.
+```java
+ImportExportService importExportService = gd.getImportExportService();
+
+PartialMdExport exportConfig = new PartialMdExport("/gdc/md/projectId/obj/123");
+PartialMdExportToken exportToken = importExportService.partialExport(projectFrom, exportConfig).get();
+
+importExportService.partialImport(projectTo, exportToken).get();
+```
+
 ### Dataset API
 
 ```java
 DatasetService datasetService = gd.getDatasetService();
 ```
 
-Upload data to dataset
+Upload data to dataset.
 ```java
 datasetService.loadDataset(project, "datasetId", new FileInputStream("data.csv")).get();
 ```
 
-Upload data to datasets using batch upload
+Upload data to datasets using batch upload.
 ```java
 DatasetManifest personManifest = datasetService.getDatasetManifest(project, "dataset.person");
 personManifest.setSource(getClass().getResourceAsStream("/person.csv"));
@@ -168,7 +148,7 @@ cityManifest.setSource(getClass().getResourceAsStream("/city.csv"));
 datasetService.loadDatasets(project, personManifest, cityManifest).get();
 ```
 
-Update data in dataset
+Update data in dataset.
 ```java
 datasetService.updateProjectData(project, "DELETE FROM {attr.person.name} WHERE {label.person.name} = \"not exists\";");
 ```
@@ -194,6 +174,7 @@ dataStoreService.delete("/dir/file.txt");
 ```
 
 ### Warehouse API
+
 Manage warehouses - create, update, list and delete.
 ```java
 WarehouseService warehouseService = gd.getWarehouseService();
@@ -205,6 +186,7 @@ warehouseService.removeWarehouse(warehouse);
 ```
 
 ### Dataload Process API
+
 Manage dataload processes - create, update, list, delete, and process executions - execute, get logs, schedules,...
 ```java
 ProcessService processService = gd.getProcessService();
@@ -216,20 +198,48 @@ processService.getExecutionLog(executionDetail, new FileOutputStream("file/where
 processService.createSchedule(project, new Schedule(process, "myGraph.grf", "0 0 * * *"));
 ```
 
-### Import/Export API
-Import/export project metadata. Example:
+### Feature flag API
+
+Manage feature flags.
+
 ```java
-ImportExportService importExportService = gd.getImportExportService();
+FeatureFlagService featureFlagService = gd.getFeatureFlagService();
+```
 
-PartialMdExport exportConfig = new PartialMdExport("/gdc/md/projectId/obj/123");
-PartialMdExportToken exportToken = importExportService.partialExport(projectFrom, exportConfig).get();
+Lists aggregated feature flags for given project and current user (aggregates global, project group, project and user feature flags).
+```java
+FeatureFlags flags = featureFlagService.listFeatureFlags(project);
+```
 
-importExportService.partialImport(projectTo, exportToken).get();
+List project's feature flags (only project scoped flags).
+```java
+ProjectFeatureFlags flags = featureFlagService.listProjectFeatureFlags(project);
+```
+
+Get project's feature flag (only project scoped flags) by unique name (aka "key").
+```java
+ProjectFeatureFlag featureFlag = featureFlagService.getProjectFeatureFlag(project, featureFlagName);
+```
+
+Create new project's feature flag.
+```java
+ProjectFeatureFlag featureFlag = featureFlagService
+                .createProjectFeatureFlag(project, new ProjectFeatureFlag(featureFlagName));
+```
+
+Update existing project's feature flag (please note that propagation of these changes may take some time).
+```java
+ProjectFeatureFlag updatedFeatureFlag = featureFlagService.updateProjectFeatureFlag(featureFlagWithChangedValue);
+```
+
+Delete existing project's feature flag.
+```java
+featureFlagService.deleteFeatureFlag(featureFlag);
 ```
 
 ### Logout
 
-Logout from GoodData Platform
+Logout from GoodData Platform.
 ```java
 gd.logout();
 ```
