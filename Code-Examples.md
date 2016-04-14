@@ -198,7 +198,7 @@ processService.getExecutionLog(executionDetail, new FileOutputStream("file/where
 processService.createSchedule(project, new Schedule(process, "myGraph.grf", "0 0 * * *"));
 ```
 
-### Feature flag API
+### Feature Flag API
 
 Manage feature flags.
 
@@ -218,18 +218,20 @@ ProjectFeatureFlags flags = featureFlagService.listProjectFeatureFlags(project);
 
 Get project's feature flag (only project scoped flags) by unique name (aka "key").
 ```java
-ProjectFeatureFlag featureFlag = featureFlagService.getProjectFeatureFlag(project, featureFlagName);
+ProjectFeatureFlag featureFlag = featureFlagService
+        .getProjectFeatureFlag(project, featureFlagName);
 ```
 
 Create new project's feature flag.
 ```java
 ProjectFeatureFlag featureFlag = featureFlagService
-                .createProjectFeatureFlag(project, new ProjectFeatureFlag(featureFlagName));
+        .createProjectFeatureFlag(project, new ProjectFeatureFlag(featureFlagName));
 ```
 
 Update existing project's feature flag (please note that propagation of these changes may take some time).
 ```java
-ProjectFeatureFlag updatedFeatureFlag = featureFlagService.updateProjectFeatureFlag(featureFlagWithChangedValue);
+ProjectFeatureFlag updatedFeatureFlag = featureFlagService
+        .updateProjectFeatureFlag(featureFlagWithChangedValue);
 ```
 
 Delete existing project's feature flag.
