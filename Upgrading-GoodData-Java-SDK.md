@@ -3,7 +3,7 @@ _Warning: version 2.0 has not been released yet, so the information below is not
 * the *Jackson JSON Processor* version raised from 2.7.0 to **2.8.0** 
 * the *Spring Framework* version raised from 3.2.13.RELEASE to **4.3.1.RELEASE**
  * usage of spring 4.X was possible with version 1.0 using some tweaked `Closeable` wrapper for `GoodDataHttpClient` - this should be no longer necessary
-* use set of strings for tags instead of one string (`AbstractObj`, `Entry`, `Meta`)
+* use set of strings for _tags_ instead of one string (returned by methods `getTags()` in `AbstractObj`, `Entry` and `Meta`)
 * return type of `DataLoadingColumn.getColumnUri()` and `PartialMdArtifact.getStatusUri()` changed to String (return _URI string_ directly)
 * removed *deprecated objects and methods*
  * feature flag support has been removed from `ProjectService` - use `FeatureFlagService` instead
