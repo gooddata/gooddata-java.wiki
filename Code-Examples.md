@@ -56,6 +56,17 @@ List project templates.
 Collection<ProjectTemplate> templates = projectService.getProjectTemplates(project);
 ```
 
+### Account API
+Create account in GooData
+```java
+Account newAccount = new Account("MyMail@gooddata.com", "Password", "FistName", "LastName");
+Account account = accountService.createAccount(newAccount, "MyOrganizationName");
+``` 
+Remove account
+```java
+accountService.removeAccount(account);
+``` 
+
 ### Project Model API
 
 Create and update the project model, execute MAQL DDL,...
