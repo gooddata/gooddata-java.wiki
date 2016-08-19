@@ -153,6 +153,31 @@ Update data in dataset.
 datasetService.updateProjectData(project, "DELETE FROM {attr.person.name} WHERE {label.person.name} = \"not exists\";");
 ```
 
+Get basic upload information about single dataset (e.g. last upload).
+```java
+ProjectUploadsInfo projectUploadsInfo = datasetService.getProjectUploadsInfo(project);
+
+DatasetUploadsInfo personUploadsInfo = projectUploadsInfo.getDatasetUploadsInfo("dataset.person");
+
+Upload personLastUpload = personUploadsInfo.getLastUpload();
+```
+
+List all uploads for one dataset using `DatasetUploadsInfo` object.
+```java
+Collection<Upload> personUploads = datasetService.listUploadsForDataset(personUploadsInfo);
+```
+List all uploads for one dataset using dataset identifier.
+```java
+Collection<Upload> personUploads = datasetService.listUploadsForDataset(project, "dataset.person");
+```
+
+Get project`s upload statistics (e.g. successful uploads count).
+```java
+UploadStatistics uploadStatistics = datasetService.getUploadStatistics(project);
+
+int successfulUploadsCount = uploadStatistics.getUploadsCount("OK");
+```
+
 ### Report API
 
 Execute and export reports.
