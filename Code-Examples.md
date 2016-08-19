@@ -223,6 +223,15 @@ processService.getExecutionLog(executionDetail, new FileOutputStream("file/where
 processService.createSchedule(project, new Schedule(process, "myGraph.grf", "0 0 * * *"));
 ```
 
+Create, update process from appstore. These methods are asynchronous.
+```java
+ProcessService processService = gd.getProcessService();
+DataloadProcess process = processService.createProcessFromAppstore(project, new DataloadProcess("name", "RUBY" ,"appstorePath")).get();
+
+process.setPath("differentAppstorePath");
+process = processService.updateProcessFromAppstore(project, process).get();
+```
+
 ### Feature Flag API
 
 Manage feature flags.
