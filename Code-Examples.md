@@ -66,6 +66,7 @@ Remove account
 ```java
 accountService.removeAccount(account);
 ``` 
+Create and remove account can be executed only by domain admin.
 
 ### Project Model API
 
