@@ -15,7 +15,7 @@ _Warning: version 2.0 has not been released yet, so the information below is not
  * removed method `DatasetException.getDataset()` - use `getDatasets()` returning the collection instead of it's String representation
 * reporting `Grid` fixed to match the API reality
  * `GridElement` turned into marker interface covering `AttributeInGrid` and special `MetricGroup`
- * `Grid` columns can no longer be `String` but must be of type `GridElement`
+ * `Grid` columns can no longer be `String` but must be of type `GridElement` - use `MetricGroup` singleton instead of former `"metricGroup"` `String`
  * `Grid` rows are no longer only of type `AttributeInGrid` but can be of type `GridElement` (both `MetricGroup` and `AttributeInGrid`)
  * `Grid` metrics are no longer `GridElement`s but must be of newly introduced type `MetricElement`
 
