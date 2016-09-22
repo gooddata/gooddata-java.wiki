@@ -1,5 +1,4 @@
 ## Upgrading to version 2.0
-_Warning: version 2.0 has not been released yet, so the information below is not complete_
 * the gooddata-java is compiled with **java 1.8** target (java 1.7 and below no longer supported) 
 * the *Jackson JSON Processor* version raised from 2.7.0 to **2.8.0** 
 * the *Spring Framework* version raised from 3.2.13.RELEASE to **4.3.1.RELEASE**
