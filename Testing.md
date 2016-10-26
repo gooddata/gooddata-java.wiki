@@ -25,3 +25,12 @@ Invoked by issuing command:
 ```
 host=... login=... pass=... projectToken=... warehouseToken=... mvn verify -P at
 ```
+
+One can also run only subset by specifying tests or groups to be run:
+```
+mvn -Dgroups=featureFlag,project,account verify -P at
+```
+or
+```
+mvn -Dit.test=FeatureFlagServiceAT,ProjectServiceAT,AccountServiceAT verify -P at
+```
