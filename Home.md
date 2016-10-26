@@ -6,7 +6,8 @@ See [README](../../gooddata-java/blob/master/README.md) for basic info (Maven us
 
 ## Subpages
 * [Code Examples](Code Examples)
-* [Extensibility How-To](Extending-GoodData-Java-SDK)
-* [Releasing How-To](Releasing)
-* [Upgrading Major Version How-To](Upgrading-GoodData-Java-SDK)
+* [Extensibility How-To](Extending)
+* [Testing methods](Testing)
+* [Upgrading Major Version How-To](Upgrading)
 * [Known Limitations](Known-limitations)
+* [Releasing How-To](Releasing)
