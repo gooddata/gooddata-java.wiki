@@ -214,6 +214,15 @@ Collection<Warehouse> warehouseList = warehouseService.listWarehouses();
 warehouseService.removeWarehouse(warehouse);
 ```
 
+Manage warehouse schemas
+```java
+WarehouseService warehouseService = gd.getWarehouseService();
+Warehouse warehouse = warehouseService.getWarehouseById("someId");
+WarehouseSchema schema = warehouseService.getDefaultWarehouseSchema(warehouse);
+
+Collection<WarehouseSchema> schemaList = warehouseService.listWarehouseSchemas(warehouse);
+```
+
 ### Dataload Process API
 
 Manage dataload processes - create, update, list, delete, and process executions - execute, get logs, schedules,...
