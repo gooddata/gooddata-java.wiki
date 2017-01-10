@@ -6,8 +6,6 @@ However there may be a situation you need to extend _GoodData Java SDK_ on your 
 
 Lets create a generic REST service able to perform an HTTP get request to GoodData REST API and return the response as a string.
 
-Note: this functionality has been available since version 0.10.1-SNAPSHOT.
-
 ### Create a new _Service_
 
 ```java
@@ -36,3 +34,5 @@ public class MyGoodData extends GoodData {
     }
 }
 ```
+
+Note: this functionality has been available since version 0.10.1-SNAPSHOT.
