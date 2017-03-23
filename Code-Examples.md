@@ -228,9 +228,11 @@ Collection<WarehouseSchema> schemaList = warehouseService.listWarehouseSchemas(w
 Manage dataload processes - create, update, list, delete, and process executions - execute, get logs, schedules,...
 ```java
 ProcessService processService = gd.getProcessService();
-DataloadProcess process = processService.createProcess(project, new DataloadProcess("name", "GRAPH"), new File("path/to/processdatadir"));
+DataloadProcess create = new DataloadProcess("name", "GRAPH");
+DataloadProcess process = processService.createProcess(project, create, new File("path/to/processdatadir"));
 
-ProcessExecutionDetail executionDetail = processService.executeProcess(new ProcessExecution(process, "myGraph.grf")).get();
+ProcessExecution exec = new ProcessExecution(process, "myGraph.grf");
+ProcessExecutionDetail executionDetail = processService.executeProcess(exec).get();
 processService.getExecutionLog(executionDetail, new FileOutputStream("file/where/the/log/willbewritten"));
 
 processService.createSchedule(project, new Schedule(process, "myGraph.grf", "0 0 * * *"));
@@ -239,12 +241,20 @@ processService.createSchedule(project, new Schedule(process, "myGraph.grf", "0 0
 Create, update process from appstore. These methods are asynchronous.
 ```java
 ProcessService processService = gd.getProcessService();
-DataloadProcess process = processService.createProcessFromAppstore(project, new DataloadProcess("name", "RUBY" ,"appstorePath")).get();
+DataloadProcess create new DataloadProcess("name", "RUBY" ,"appstorePath");
+DataloadProcess process = processService.createProcessFromAppstore(project, create).get();
 
 process.setPath("differentAppstorePath");
 process = processService.updateProcessFromAppstore(project, process).get();
 ```
 
+Support for `DATALOAD` processes is rather rudimentary, as they are not documented anywhere, 
+to execute `DATALOAD` process use:
+
+```java
+ProcessExecution exec = new ProcessExecution(process, null, singletonMap("GDC_DE_SYNCHRONIZE_ALL", "true"));
+ProcessExecutionDetail executionDetail = processService.executeProcess(exec).get();
+```
 ### Feature Flag API
 
 Manage feature flags.
