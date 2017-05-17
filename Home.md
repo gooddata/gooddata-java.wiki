@@ -10,4 +10,5 @@ See [README](../../gooddata-java/blob/master/README.md) for basic info (Maven us
 * [Testing methods](Testing)
 * [Upgrading Major Version How-To](Upgrading)
 * [Known Limitations](Known-limitations)
+* [Ideas for Future Improvements](Ideas-for-future-improvements)
 * [Releasing How-To](Releasing)
