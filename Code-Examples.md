@@ -56,6 +56,12 @@ List project templates.
 Collection<ProjectTemplate> templates = projectService.getProjectTemplates(project);
 ```
 
+Send invitation
+```java
+Invitation invitation = new Invitation("user@example.com");
+CreatedInvitations invitations = projectService.sendInvitations(project, invitation);        
+```
+
 ### Account API
 Create account in GooData
 ```java
