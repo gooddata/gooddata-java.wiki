@@ -62,6 +62,16 @@ Invitation invitation = new Invitation("user@example.com");
 CreatedInvitations invitations = projectService.sendInvitations(project, invitation);        
 ```
 
+Add user to project
+```java
+User user = projectService.addUserToProject(project, account, role1, role2);
+```
+
+Update user in project
+```java
+projectService.updateUserInProject(project, user)
+```
+
 ### Account API
 Create account in GooData
 ```java
