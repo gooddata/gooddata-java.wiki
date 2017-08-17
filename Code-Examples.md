@@ -239,6 +239,20 @@ WarehouseSchema schema = warehouseService.getDefaultWarehouseSchema(warehouse);
 Collection<WarehouseSchema> schemaList = warehouseService.listWarehouseSchemas(warehouse);
 ```
 
+Manage S3 credentials for warehouses - create, get, update, delete and list.
+```java
+WarehouseService warehouseService = gd.getWarehouseService();
+Warehouse warehouse = warehouseService.getWarehouseById("someId");
+WarehouseS3Credentials newS3Credentials = new WarehouseS3Credentials("region", "accessKey", "secretKey");
+newS3Credentials = warehouseService.addS3Credentials(warehouse, s3Credentials).get();
+
+WarehouseS3Credentials s3Credentials = warehouseService.getWarehouseS3Credentials(warehouse, "region", "accessKey");
+s3Credentials = warehouseService.updateS3Credentials(s3Credentials.withSecretKey("newSecretKey")).get();
+
+warehouseService.removeS3Credentials(s3Credentials);
+Collection<WarehouseS3Credentials> s3CredentialsList = warehouseService.listWarehouseS3Credentials(warehouse);
+```
+
 ### Dataload Process API
 
 Manage dataload processes - create, update, list, delete, and process executions - execute, get logs, schedules,...
