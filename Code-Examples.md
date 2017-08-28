@@ -247,7 +247,8 @@ WarehouseS3Credentials newS3Credentials = new WarehouseS3Credentials("region", "
 newS3Credentials = warehouseService.addS3Credentials(warehouse, s3Credentials).get();
 
 WarehouseS3Credentials s3Credentials = warehouseService.getWarehouseS3Credentials(warehouse, "region", "accessKey");
-s3Credentials = warehouseService.updateS3Credentials(s3Credentials.withSecretKey("newSecretKey")).get();
+s3Credentials.setSecretKey("newSecretKey");
+s3Credentials = warehouseService.updateS3Credentials(s3Credentials).get();
 
 warehouseService.removeS3Credentials(s3Credentials);
 Collection<WarehouseS3Credentials> s3CredentialsList = warehouseService.listWarehouseS3Credentials(warehouse);
