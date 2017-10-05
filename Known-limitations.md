@@ -1,3 +1,5 @@
+> This issue should be fixed. Should you encounter this error, please open a [new issue](https://github.com/gooddata/gooddata-java/issues/new).
+
 ### DataStoreService upload limitations
 * gooddata-java issue: [DataStoreService call fails with 500](https://github.com/gooddata/gooddata-java/issues/248)
 * GoodData internal issue: WA-6316
