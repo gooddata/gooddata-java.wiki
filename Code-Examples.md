@@ -327,6 +327,40 @@ Delete existing project's feature flag.
 featureFlagService.deleteFeatureFlag(featureFlag);
 ```
 
+### Notification API
+Create, Delete notification channels, subscriptions,...
+
+Create notification channel
+```java
+notificationService.createChannel(account,
+                                  new Channel(new EmailConfiguration("some@email.com"),
+                                              "channel name")
+                                  );
+```
+
+Delete notification channel
+```java
+notificationService.removeChannel(channel);
+```
+
+Create notification subscription
+```java
+notificationService.createSubscription(project,
+                                       account,
+                                       new Subscription(Collections.singletonList(new TimerEvent("0 * * * * *")),
+                                                        Collections.singletonList(channel),
+                                                        new TriggerCondition("true"),
+                                                        new MessageTemplate("some message"),
+                                                        "test subscription"
+                                                        )
+                                       );
+```
+
+Delete notification subscription
+```java
+notificationService.removeSubscription(subscription);
+```
+
 ### Logout
 
 Logout from GoodData Platform.
