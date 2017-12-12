@@ -4,8 +4,9 @@
 1. create a [new release](https://github.com/gooddata/gooddata-java/releases)
 1. wait for [Maven Central sync](http://repo1.maven.org/maven2/com/gooddata/gooddata-java/)
 
-In case the release script somehow fails, or you don;t like the magic, you can go the old way
-1. release using Maven release plugin mvn release:prepare release:perform
-1. push changes to git
-1. change version in README.md
-1. git push origin --tags HEAD
+***
+
+In case the release script (`release.sh`) somehow fails, or you don't like the auto-magic, you can replace that step with:
+* release using Maven release plugin `mvn release:prepare release:perform`
+* change version in `README.md` and commit "bump version"
+* `git push origin --tags HEAD`
