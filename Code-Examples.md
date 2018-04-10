@@ -207,6 +207,39 @@ ReportService reportService = gd.getReportService();
 reportService.exportReport(definition, PNG, new FileOutputStream("report.png"));
 ```
 
+### Execute AFM API
+
+Executes reports with new visualization structures like AFM or Visualization Object.
+
+#### Execute AFM
+Executes AFM object and gets execution response (polling object for execution result).
+
+```java
+ExecuteAfmService service = gd.getExecuteAfmService();
+Afm afm = new Afm()
+                 .addAttribute(new AttributeItem(displayForm, localIdentifier, "Some Attribute"))
+                 .addMeasure(new MeasureItem(measureDefinition, "measure1"));
+Execution execution = new Execution(afm);
+ExecutionResponse response = service.executeAfm(project, execution);
+```
+
+#### Execute Visualization Object
+Executes reference to stored metadata of Visualization Object and gets execution response (polling object for execution result).
+
+```java
+ExecuteAfmService service = gd.getExecuteAfmService();
+VisualizationExecution execution = new VisualizationExecution("/gdc/md/project123/obj/12");
+ExecutionResponse response = service.executeVisualization(project, execution);
+```
+
+#### Fetch execution result
+Fetches execution result data from AFM execution response.
+
+```java
+ExecuteAfmService service = gd.getExecuteAfmService();
+ExecutionResult executionResult = service.getResult(executionResponse).get();
+```
+
 ### DataStore API
 
 Manage files on the data store (currently backed by WebDAV) - user staging area.
