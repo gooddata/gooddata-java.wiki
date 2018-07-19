@@ -7,6 +7,6 @@
 ***
 
 In case the release script (`release.sh`) somehow fails, or you don't like the auto-magic, you can replace that step with:
-* release using Maven release plugin `mvn release:prepare release:perform`
 * change version in `README.md` and commit "bump version"
+* release using Maven release plugin `mvn release:prepare release:perform`
 * `git push origin --tags HEAD`
