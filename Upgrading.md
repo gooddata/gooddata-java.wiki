@@ -9,10 +9,10 @@ The library was split and packages were changed:
 
 As **service** module uses the same artifact as the 2.0 library and depends on **model** it's possible to just increase the version and refactor the packages. However if the code used only the DTOs, it's recommended to switch to **model** artifact.
 
-## Other changes
+### Other changes
 * all the things deprecated in 2.0 were [removed in 3.0](https://github.com/gooddata/gooddata-java/pull/739)
 * autoregistered spring beans renamed from ugly `getXXService` to `xXXService`
-* UriTemplates moved from DTOs to relating services
+* UriTemplates moved from DTOs to related services
 
 ## Upgrading to version 2.0
 * the gooddata-java is compiled with **java 1.8** target (java 1.7 and below no longer supported) 
