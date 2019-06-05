@@ -1,3 +1,19 @@
+## Upgrading to version 3.0 (DRAFT)
+### Split in two modules
+The library was split and packages were changed:
+
+| module | artifactid | package | contains |
+|--------|------------|---------|----------|
+| **model** | `gooddata-java-model` | `com.gooddata.sdk.model` | DTO objects |
+| **service** | `gooddata-java` | `com.gooddata.sdk.service` | services |
+
+As **service** module uses the same artifact as the 2.0 library and depends on **model** it's possible to just increase the version and refactor the packages. However if the code used only the DTOs, it's recommended to switch to **model** artifact.
+
+## Other changes
+* all the things deprecated in 2.0 were [removed in 3.0](https://github.com/gooddata/gooddata-java/pull/739)
+* autoregistered spring beans renamed from ugly `getXXService` to `xXXService`
+* UriTemplates moved from DTOs to relating services
+
 ## Upgrading to version 2.0
 * the gooddata-java is compiled with **java 1.8** target (java 1.7 and below no longer supported) 
 * the *Jackson JSON Processor* version raised from 2.7.0 to **2.8.0** 
