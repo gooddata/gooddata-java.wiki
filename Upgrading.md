@@ -4,7 +4,7 @@ The library was split and packages were changed:
 
 | module | artifactid | package | contains |
 |--------|------------|---------|----------|
-| **model** | `gooddata-java-model` | `com.gooddata.sdk.model` | DTO objects |
+| **model** | `gooddata-java-model` | `com.gooddata.sdk.model` | DTO objects, has minimum dependencies |
 | **service** | `gooddata-java` | `com.gooddata.sdk.service` | services |
 
 As **service** module uses the same artifact as the 2.0 library and depends on **model** it's possible to just increase the version and refactor the packages. However if the code used only the DTOs, it's recommended to switch to **model** artifact.
