@@ -11,7 +11,7 @@ As **service** module uses the same artifact as the 2.0 library and depends on *
 
 ### Other changes
 * all the things deprecated in 2.0 were [removed in 3.0](https://github.com/gooddata/gooddata-java/pull/739)
-* autoregistered spring beans renamed from ugly `getXXService` to `xXXService`
+* autoregistered spring beans renamed from ugly `getXxxService` to `xxxService`
 * UriTemplates moved from DTOs to related services
 
 ## Upgrading to version 2.0
