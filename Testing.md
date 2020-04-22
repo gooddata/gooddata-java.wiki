@@ -18,7 +18,7 @@ mvn verify
 
 ## Acceptance test with real backend
 
-These tests have to be run against GoodData API, so one has to first set endpoint and credentials of a regular user. It's being set by environment variables: `host`, `login`, `pass`, `projectToken`, `warehouseToken`. 
+These tests have to be run against GoodData API, so one has to first set endpoint and credentials of a regular user. It's being set by environment variables: `host`, `login`, `password`, `projectToken`, `warehouseToken`. 
 
 Invoked by issuing command:
 
