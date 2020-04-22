@@ -23,7 +23,7 @@ These tests have to be run against GoodData API, so one has to first set endpoin
 Invoked by issuing command:
 
 ```
-host=... login=... pass=... projectToken=... warehouseToken=... mvn verify -P at
+host=... login=... password=... projectToken=... warehouseToken=... mvn verify -P at
 ```
 
 One can also run only subset by specifying tests or groups to be run:
