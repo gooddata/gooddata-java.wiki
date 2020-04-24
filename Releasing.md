@@ -2,7 +2,7 @@
 1. run the release using `./release.sh -v <decided version> -g <gpg password>`
 1. close [current milestone](https://github.com/gooddata/gooddata-java/milestones) (and possibly create new)
 1. create a [new release](https://github.com/gooddata/gooddata-java/releases)
-1. wait for [Maven Central sync](http://repo1.maven.org/maven2/com/gooddata/gooddata-java/)
+1. wait for [Maven Central sync](https://repo1.maven.org/maven2/com/gooddata/gooddata-java/)
 
 ***
 
