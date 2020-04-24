@@ -1,8 +1,8 @@
-## Upgrading to version 3.0 (DRAFT)
+## Upgrading to version 3.0
 ### Split in two modules
 The library was split and packages were changed:
 
-| module | artifactid | package | contains |
+| module | artifactId | package | contains |
 |--------|------------|---------|----------|
 | **model** | `gooddata-java-model` | `com.gooddata.sdk.model` | DTO objects, has minimum dependencies |
 | **service** | `gooddata-java` | `com.gooddata.sdk.service` | services |
@@ -10,15 +10,25 @@ The library was split and packages were changed:
 As **service** module uses the same artifact as the 2.0 library and depends on **model** it's possible to just increase the version and refactor the packages. However if the code used only the DTOs, it's recommended to switch to **model** artifact.
 
 ### Library was decoupled from HttpClient
-* By default it still uses `GoodDataHttpClient` under the hood
+* By default it still uses `GoodDataHttpClient` under the hood.
 * There is a new interface `GoodDataRestProvider` which can be implemented to provide different `RestTemplate` implementation.
-* `Authentication` interface was removed
+* `Authentication` interface was removed.
+
+### Joda-time removal in favour of Java 8 Date/Time API
+* `org.joda.time.DateTime` -> `java.time.ZonedDateTime`
+* `org.joda.time.Duration` -> `java.time.Duration`
+* `org.joda.time.LocalDate` -> `java.time.LocalDate`
+* Good SO thread about differences between various types in Java Date/Time API: https://stackoverflow.com/a/32443004
 
 ### Other changes
-* all the things deprecated in 2.0 were [removed in 3.0](https://github.com/gooddata/gooddata-java/pull/739)
-* autoregistered spring beans renamed from ugly `getXxxService` to `xxxService`
-* UriTemplates moved from DTOs to related services
-* `DataStoreService` is initialized only when sardine library is found on classpath. Sardine dependency is now optional (you need to add it explicitly)
+* All the things deprecated in 2.0 were [removed in 3.0](https://github.com/gooddata/gooddata-java/pull/739).
+* Auto-registered spring beans renamed from ugly `getXxxService` to `xxxService`.
+* `UriTemplate`s moved from DTOs to related services.
+* `DataStoreService` is initialised only when Sardine library is found on classpath. Sardine dependency is now optional, so you need to add it explicitly if you want to use `DataStoreService`.
+* `RootLinks#getReleaseInfoUri` removed. If you were using it for pinging the platform, then use `/gdc/ping` instead.
+* New Measure value filters - see https://github.com/gooddata/gooddata-java/issues/853.
+* Remove ambiguous `AFM.NativeTotalItem` constructors - https://github.com/gooddata/gooddata-java/issues/551.
+* Use [gooddata-rest-common-2.0.0](https://github.com/gooddata/gooddata-rest-common/releases/tag/gooddata-rest-common-2.0.0) with redesigned paging support.
 
 ## Upgrading to version 2.0
 * the gooddata-java is compiled with **java 1.8** target (java 1.7 and below no longer supported) 
