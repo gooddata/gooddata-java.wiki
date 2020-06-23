@@ -4,7 +4,7 @@
     (API version is appended automatically from `gooddata-java-model/src/main/resources/GoodDataApiVersion`)
 
     (JDK 11 is required for build)
-1. close [current milestone](https://github.com/gooddata/gooddata-java/milestones) (and possibly create new)
+1. close (and rename if necessary) [current milestone](https://github.com/gooddata/gooddata-java/milestones) (and create new one named "next")
 1. create a [new release](https://github.com/gooddata/gooddata-java/releases)
 1. wait for [Maven Central sync](https://repo1.maven.org/maven2/com/gooddata/gooddata-java/)
 
