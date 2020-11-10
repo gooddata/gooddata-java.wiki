@@ -1,5 +1,5 @@
 1. decide right version (use semantic versioning scheme)
-1. run the release using `./release.sh -v <decided version> -g <gpg password>`
+1. run the release using `./release.sh -v <decided version>` (you'll be asked for your GPG password or you can add `-g <gpg password>` parameter)
 
     (API version is appended automatically from `gooddata-java-model/src/main/resources/GoodDataApiVersion`)
 
