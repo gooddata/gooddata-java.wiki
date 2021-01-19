@@ -319,9 +319,40 @@ to execute `DATALOAD` process use:
 ProcessExecution exec = new ProcessExecution(process, null, singletonMap("GDC_DE_SYNCHRONIZE_ALL", "true"));
 ProcessExecutionDetail executionDetail = processService.executeProcess(exec).get();
 ```
+### Hierarchical Config API
+
+Manage hierarchical configuration.
+
+```java
+HierarchicalConfigService hierarchicalConfigService = gd.getHierarchicalConfigService();
+```
+
+Returns all config items for given project (including inherited ones from its hierarchy).
+```java
+ConfigItems configItems = hierarchicalConfigService.listProjectConfigItems(project);
+```
+
+Returns config item for given project (even if it's inherited from its hierarchy).
+```java
+ConfigItem configItem = hierarchicalConfigService.getProjectConfigItem(project, configName);
+```
+
+Creates or updates config item for given project.
+```java
+ConfigItem configItem = new ConfigItem("name", "value");
+ConfigItem created = hierarchicalConfigService.setProjectConfigItem(project, configItem);
+```
+
+Removes existing project config item.
+```java
+hierarchicalConfigService.removeProjectConfigItem(configItem);
+```
+
 ### Feature Flag API
 
-Manage feature flags.
+**!!!DEPRECATED!!! Use Hierarchical Configuration API** 
+
+Manage feature flags. 
 
 ```java
 FeatureFlagService featureFlagService = gd.getFeatureFlagService();
