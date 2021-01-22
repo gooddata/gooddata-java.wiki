@@ -1,9 +1,12 @@
 1. decide right version (use semantic versioning scheme)
+1. check your current fork and branch to be `gooddata/gooddata-java:master`
 1. run the release using `./release.sh -v <decided version>` (you'll be asked for your GPG password or you can add `-g <gpg password>` parameter)
 
     (API version is appended automatically from `gooddata-java-model/src/main/resources/GoodDataApiVersion`)
 
     (JDK 11 is required for build)
+
+    (In case there are some problems uploading to Sonatype, check [status page](https://status.maven.org/))
 1. close (and rename if necessary) [current milestone](https://github.com/gooddata/gooddata-java/milestones) (and create new one named "next")
 1. create a [new release](https://github.com/gooddata/gooddata-java/releases)
 1. wait for [Maven Central sync](https://repo1.maven.org/maven2/com/gooddata/gooddata-java/)
