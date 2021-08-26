@@ -1,4 +1,5 @@
 ## New releasing using technical account:
+1. check that everything you want to release is pushed in the `master` branch: https://github.com/gooddata/gooddata-java/commits/master
 1. decide right version (use semantic versioning scheme)
 1. use java-libraries/gooddata-java-release Jenkins job
 
