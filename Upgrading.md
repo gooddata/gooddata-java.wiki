@@ -1,3 +1,6 @@
+## Upgrading to version 4.0
+*Work in Progress*
+
 ## Upgrading to version 3.0
 ### Split in two modules
 The library was split and packages were changed:
