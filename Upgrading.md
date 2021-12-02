@@ -1,5 +1,9 @@
 ## Upgrading to version 4.0
-*Work in Progress*
+### FatureFlag codebase removal in favour of HierarchicalConfig codebase
+* `com.gooddata.sdk.service.featureflag.FeatureFlagService` -> `com.gooddata.sdk.service.hierarchicalconfig.HierarchicalConfigService`
+* `com.gooddata.sdk.model.featureflag.FeatureFlag` -> `com.gooddata.sdk.model.hierarchicalconfig.ConfigItem`
+* `com.gooddata.sdk.model.featureflag.FeatureFlags` -> `com.gooddata.sdk.model.hierarchicalconfig.ConfigItems`
+* `com.gooddata.sdk.model.featureflag.ProjectFeatureFlag/ProjectFeatureFlags` -> removed as no longer used
 
 ## Upgrading to version 3.0
 ### Split in two modules
