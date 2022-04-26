@@ -73,7 +73,7 @@ projectService.updateUserInProject(project, user)
 ```
 
 ### Account API
-Create account in GooData
+Create account in GoodData
 ```java
 Account newAccount = new Account("MyMail@gooddata.com", "Password", "FistName", "LastName");
 Account account = accountService.createAccount(newAccount, "MyOrganizationName");
